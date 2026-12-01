@@ -1,0 +1,8 @@
+.Rproj.user
+.Rhistory
+.RData
+.httr-oauth
+.DS_Store
+data/puf2025/Rate_PUF.csv
+data/Individual_Market_Medical.xlsxdata/
+data/

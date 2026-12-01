@@ -1,0 +1,25 @@
+group,pattern,n,by,share_pct
+High exposure,"Reported 2025, suppressed 2026",80,State exposure tercile,13.3
+High exposure,Reported both years,464,State exposure tercile,77.1
+High exposure,"Suppressed 2025, reported 2026",10,State exposure tercile,1.7
+High exposure,Suppressed both years,48,State exposure tercile,8
+Low exposure,"Reported 2025, suppressed 2026",50,State exposure tercile,9.5
+Low exposure,Reported both years,464,State exposure tercile,88.2
+Low exposure,"Suppressed 2025, reported 2026",1,State exposure tercile,0.2
+Low exposure,Suppressed both years,11,State exposure tercile,2.1
+Middle,"Reported 2025, suppressed 2026",101,State exposure tercile,10.9
+Middle,Reported both years,725,State exposure tercile,78.3
+Middle,"Suppressed 2025, reported 2026",20,State exposure tercile,2.2
+Middle,Suppressed both years,80,State exposure tercile,8.6
+Large counties,"Reported 2025, suppressed 2026",17,County size tercile (2025 selections),2.5
+Large counties,Reported both years,654,County size tercile (2025 selections),95.6
+Large counties,"Suppressed 2025, reported 2026",6,County size tercile (2025 selections),0.9
+Large counties,Suppressed both years,7,County size tercile (2025 selections),1
+Medium counties,"Reported 2025, suppressed 2026",91,County size tercile (2025 selections),13.3
+Medium counties,Reported both years,547,County size tercile (2025 selections),79.9
+Medium counties,"Suppressed 2025, reported 2026",4,County size tercile (2025 selections),0.6
+Medium counties,Suppressed both years,43,County size tercile (2025 selections),6.3
+Small counties,"Reported 2025, suppressed 2026",123,County size tercile (2025 selections),18
+Small counties,Reported both years,452,County size tercile (2025 selections),66
+Small counties,"Suppressed 2025, reported 2026",21,County size tercile (2025 selections),3.1
+Small counties,Suppressed both years,89,County size tercile (2025 selections),13

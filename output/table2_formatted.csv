@@ -1,0 +1,13 @@
+Model,Coef. (SE),95% C.I.,Counties
+Primary Comparison,,,
+"(1) >400% vs. 300–400%, unweighted (2026 premium)",-0.099* (0.023),"(-0.146, -0.052)","1,632"
+"(2) Same, weighted by 2025 selections",-0.135* (0.024),"(-0.185, -0.086)","1,632"
+"(3) Same, using the 2025 premium for exposure",-0.080* (0.033),"(-0.148, -0.012)","1,632"
+Main Estimation Built,,,
+(4) > 400% band alone,-0.069* (0.020),"(-0.110, -0.028)","1,642"
+(5) 300–400% band alone,+0.033* (0.010),"(0.012, 0.053)","1,968"
+Placebo Comparisons (Null Coef. Expected),,,
+(6) 300–400% vs. 250–300%,+0.005 (0.005),"(-0.006, 0.016)","1,925"
+(7) 250–300% vs. 200–250%,+0.001 (0.005),"(-0.009, 0.011)","1,956"
+Alternative Comparison Band (Away from the Cliff),,,
+"(8) >400% vs. 250–300%, using the 2025 premium for exposure",-0.075* (0.029),"(-0.134, -0.017)","1,617"

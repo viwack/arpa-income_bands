@@ -1,0 +1,10 @@
+term,est_pp,se_pp,model,spec,sample
+any400,17.3711957280798,5.271322508258542,Model 1,A,"All states, MA/WA/NJ as partial"
+full,40.59290364409549,1.6707224016006896,Model 2,A,"All states, MA/WA/NJ as partial"
+partial,12.726854144876606,3.444109255294672,Model 2,A,"All states, MA/WA/NJ as partial"
+any400,7.937999326445154,2.948915156758543,Model 1,B,"All states, MA/WA/NJ as partial"
+full,15.636406335506447,2.0845986106806675,Model 2,B,"All states, MA/WA/NJ as partial"
+partial,6.398317924633173,2.7673081940375392,Model 2,B,"All states, MA/WA/NJ as partial"
+any400,3.528517760735906,2.6305517147499313,Model 1,C,"All states, MA/WA/NJ as partial"
+full,11.88963776237314,1.3911017894342825,Model 2,C,"All states, MA/WA/NJ as partial"
+partial,1.856293760408484,2.372984031413441,Model 2,C,"All states, MA/WA/NJ as partial"

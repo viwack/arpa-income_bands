@@ -1,0 +1,7 @@
+﻿"Test","Estimate (log pts per +100 FPL pts)","p-value"
+"Within-state slope, 2022 vs 2025","+0.002","0.9075"
+"Within-state slope, 2023 vs 2025","+0.016","0.1939"
+"Within-state slope, 2024 vs 2025","+0.001","0.9214"
+"Within-state slope, 2026 vs 2025","−0.195","<0.0001"
+"Joint test: 2022, 2023 and 2024 slopes all zero (permutation)","","0.5977"
+"Joint Wald test: 2022-2024 coefficients (state-clustered; over-rejects with about 30 clusters)","","0.2368"

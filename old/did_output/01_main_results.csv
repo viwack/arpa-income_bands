@@ -1,0 +1,19 @@
+term,est_pp,se_pp,model,spec,spec_label,sample,n_states,n_obs
+any400,21.946625270398254,8.02576205649076,Model 1 (any 400%+ help),A,"Levels (log enrollment), window 2023+",All states,48,1824
+full,40.592903644095585,1.6728426890170387,Model 2 (full / partial / none),A,"Levels (log enrollment), window 2023+",All states,48,1824
+partial,12.623486083549313,2.3336225052278734,Model 2 (full / partial / none),A,"Levels (log enrollment), window 2023+",All states,48,1824
+any400,20.397739182319132,8.958740798924827,Model 1 (any 400%+ help),A,"Levels (log enrollment), window 2023+",SBE only,15,570
+full,39.044017556016556,3.529673296421339,Model 2 (full / partial / none),A,"Levels (log enrollment), window 2023+",SBE only,15,570
+partial,11.074599995470315,3.9212976535480464,Model 2 (full / partial / none),A,"Levels (log enrollment), window 2023+",SBE only,15,570
+any400,11.686448058677994,2.8418988536804304,Model 1 (any 400%+ help),B,"Differenced (yoy growth), window 2024+",All states,48,1248
+full,15.636406335505937,2.0872610376406158,Model 2 (full / partial / none),B,"Differenced (yoy growth), window 2024+",All states,48,1248
+partial,9.711468920263552,2.5755402569954913,Model 2 (full / partial / none),B,"Differenced (yoy growth), window 2024+",All states,48,1248
+any400,1.6484257737155732,3.818319821945365,Model 1 (any 400%+ help),B,"Differenced (yoy growth), window 2024+",SBE only,15,390
+full,5.5983840505436655,3.241894194742762,Model 2 (full / partial / none),B,"Differenced (yoy growth), window 2024+",SBE only,15,390
+partial,-0.3265533646984774,3.6084635452391782,Model 2 (full / partial / none),B,"Differenced (yoy growth), window 2024+",SBE only,15,390
+any400,6.2961807758762465,2.7167152359912667,Model 1 (any 400%+ help),C,"Differenced (yoy growth), window 2025+",All states,48,672
+full,11.889637762373049,1.3929091776452291,Model 2 (full / partial / none),C,"Differenced (yoy growth), window 2025+",All states,48,672
+partial,3.499452282627841,1.3964748251891712,Model 2 (full / partial / none),C,"Differenced (yoy growth), window 2025+",All states,48,672
+any400,3.197068358508763,3.7671397615666438,Model 1 (any 400%+ help),C,"Differenced (yoy growth), window 2025+",SBE only,15,210
+full,8.790525345005532,2.8706634689124444,Model 2 (full / partial / none),C,"Differenced (yoy growth), window 2025+",SBE only,15,210
+partial,0.40033986526037013,2.872576999622914,Model 2 (full / partial / none),C,"Differenced (yoy growth), window 2025+",SBE only,15,210

@@ -1,0 +1,19 @@
+spec,Scenario,Coef. (SE),95% C.I.,Counties,Suppressed cells filled,p (RI)
+"(3) >400% vs. 300–400%, 2025 premium (primary)",Suppressed cells dropped (main estimate),-0.080* (0.033),"(-0.148, -0.012)","1,632",0 (dropped),0.003
+"(3) >400% vs. 300–400%, 2025 premium (primary)",All suppressed cells at CMS minimum (1),-0.003 (0.051),"(-0.106, 0.101)","2,028",659,0.950
+"(3) >400% vs. 300–400%, 2025 premium (primary)",All suppressed cells at CMS maximum (10; not a strict bound),-0.018 (0.039),"(-0.098, 0.061)","2,028",659,0.468
+"(3) >400% vs. 300–400%, 2025 premium (primary)",All suppressed cells at midpoint of 1–10,-0.014 (0.041),"(-0.098, 0.069)","2,028",659,0.596
+"(3) >400% vs. 300–400%, 2025 premium (primary)","Adverse, 1–10 range: >400% low in 2025 / high in 2026, comparison band reversed",+0.023 (0.100),"(-0.182, 0.229)","2,028",659,0.648
+"(3) >400% vs. 300–400%, 2025 premium (primary)","Favorable, 1–10 range: >400% high in 2025 / low in 2026, comparison band reversed",-0.044 (0.049),"(-0.144, 0.055)","2,028",659,0.519
+"(3) >400% vs. 300–400%, 2025 premium (primary)",County-residual: suppressed cells split the county's unexplained remainder equally,-0.050 (0.043),"(-0.139, 0.038)","2,028",659,0.056
+"(3) >400% vs. 300–400%, 2025 premium (primary)","County-residual bounds, adverse (>400% low in 2025 / high in 2026, comparison reversed)",-0.004 (0.125),"(-0.260, 0.253)","2,028",659,0.947
+"(3) >400% vs. 300–400%, 2025 premium (primary)","County-residual bounds, favorable (opposite assignment)",-0.052 (0.062),"(-0.178, 0.074)","2,028",659,0.481
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)",Suppressed cells dropped (main estimate),-0.075* (0.029),"(-0.134, -0.017)","1,617",0 (dropped),0.002
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)",All suppressed cells at CMS minimum (1),-0.025 (0.059),"(-0.145, 0.096)","2,027",661,0.590
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)",All suppressed cells at CMS maximum (10; not a strict bound),-0.027 (0.037),"(-0.103, 0.049)","2,027",661,0.310
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)",All suppressed cells at midpoint of 1–10,-0.027 (0.042),"(-0.112, 0.059)","2,027",661,0.384
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)","Adverse, 1–10 range: >400% low in 2025 / high in 2026, comparison band reversed",+0.022 (0.108),"(-0.200, 0.243)","2,027",661,0.680
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)","Favorable, 1–10 range: >400% high in 2025 / low in 2026, comparison band reversed",-0.074 (0.052),"(-0.180, 0.033)","2,027",661,0.255
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)",County-residual: suppressed cells split the county's unexplained remainder equally,-0.055 (0.041),"(-0.140, 0.030)","2,027",661,0.038
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)","County-residual bounds, adverse (>400% low in 2025 / high in 2026, comparison reversed)",-0.005 (0.134),"(-0.279, 0.269)","2,027",661,0.929
+"(8) >400% vs. 250–300%, 2025 premium (alt. band)","County-residual bounds, favorable (opposite assignment)",-0.075 (0.067),"(-0.211, 0.062)","2,027",661,0.262

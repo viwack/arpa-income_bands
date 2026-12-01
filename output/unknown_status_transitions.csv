@@ -1,0 +1,21 @@
+pair,from,to,counties
+2022 vs 2023,reported,reported,750
+2022 vs 2023,reported,suppressed (*),235
+2022 vs 2023,suppressed (*),reported,150
+2022 vs 2023,suppressed (*),suppressed (*),919
+2023 vs 2024,reported,reported,715
+2023 vs 2024,reported,suppressed (*),185
+2023 vs 2024,suppressed (*),reported,210
+2023 vs 2024,suppressed (*),suppressed (*),944
+2024 vs 2025,reported,reported,778
+2024 vs 2025,reported,suppressed (*),147
+2024 vs 2025,suppressed (*),reported,183
+2024 vs 2025,suppressed (*),suppressed (*),946
+2025 vs 2026,reported,reported,753
+2025 vs 2026,reported,suppressed (*),208
+2025 vs 2026,suppressed (*),reported,279
+2025 vs 2026,suppressed (*),suppressed (*),814
+2024 vs 2026,reported,reported,727
+2024 vs 2026,reported,suppressed (*),198
+2024 vs 2026,suppressed (*),reported,305
+2024 vs 2026,suppressed (*),suppressed (*),824
