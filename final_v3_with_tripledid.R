@@ -1576,3 +1576,75 @@ if (run_weekly) {
     theme_minimal(base_size = 12)
   ggsave("output/figure_weekly_exposure_gradient.png", pB, width = 9, height = 5.5, dpi = 200)
 }
+
+# ==============================================================================
+# 11. LEAVE-ONE-STATE-OUT CHECK (primary within-state estimate)
+#
+# Re-estimates the primary within-state triple difference (county exposure, 2025 benchmark,
+# state x band x year effects) dropping one state at a time, then dropping the three states with
+# the most rating areas together. If the estimate barely moves, no single state drives the result.
+# Runs for both comparison bands. Standard errors are clustered by state (29 clusters when one is dropped);
+# permutation p-values are not recomputed here.
+# Needs objects from section 4c (datc, fx_row).
+# ==============================================================================
+loso_data <- function(ref_b) {
+  d <- datc %>%
+    filter(year %in% c(ref_year, event_year), band %in% c(ref_b, "b_gt400"), !is.na(ln_n), !is.na(expo_pre))
+  keep_f <- d %>% count(fips) %>% filter(n == 4) %>% pull(fips)
+  d %>% filter(fips %in% keep_f)
+}
+fit_within <- function(d) feols(ln_n ~ I(expo_c * above * post) | cb + cy + sby, data = d, cluster = ~state)
+
+run_loso <- function(ref_b, label) {
+  d    <- loso_data(ref_b)
+  n_ra <- d %>% distinct(state, ra) %>% count(state, name = "rating_areas")
+  est  <- function(dd, tag) {
+    r <- tryCatch(fx_row(fit_within(dd)), error = function(e) NULL)
+    if (is.null(r)) return(NULL)
+    r %>% mutate(dropped = tag, counties = n_distinct(dd$fips))
+  }
+  full <- est(d, "None (full sample)")
+  one  <- map_dfr(sort(unique(d$state)), function(st) est(d %>% filter(state != st), st))
+  top3 <- n_ra %>% arrange(desc(rating_areas)) %>% slice_head(n = 3) %>% pull(state)
+  t3   <- est(d %>% filter(!state %in% top3), paste("Top 3 by rating areas:", paste(top3, collapse = ", ")))
+  bind_rows(full, one, t3) %>%
+    left_join(n_ra, by = c("dropped" = "state")) %>%
+    mutate(comparison = label, change_vs_full = coef - full$coef)
+}
+loso <- bind_rows(run_loso("b_300_400", ">400% vs. 300\u2013400%"),
+                  run_loso("b_250_300", ">400% vs. 250\u2013300%"))
+
+# One-state-out summary
+loso_states <- loso %>% filter(nchar(dropped) == 2)
+loso_summary <- loso_states %>% group_by(comparison) %>%
+  summarise(estimates      = n(),
+            min_coef       = min(coef),  max_coef = max(coef),
+            lowest_when_dropped  = dropped[which.min(coef)],
+            highest_when_dropped = dropped[which.max(coef)],
+            share_ci_excl_zero   = mean(ci_hi < 0), .groups = "drop")
+cat("\n--- Leave-one-state-out: range of the primary estimate when each state is dropped ---\n")
+print(loso_summary, width = Inf)
+cat("\n--- Full sample and dropping the three states with the most rating areas ---\n")
+print(loso %>% filter(!(nchar(dropped) == 2)) %>% select(comparison, dropped, counties, coef, se, ci_lo, ci_hi) %>%
+        mutate(across(where(is.numeric), ~ round(.x, 3))), width = Inf)
+
+loso_out <- loso %>%
+  transmute(comparison, dropped, rating_areas, counties,
+            `Coef. (SE)` = str_replace(sprintf("%+.3f%s (%.3f)", coef, ifelse(p_t < 0.05, "*", ""), se), "^-", "\u2212"),
+            `95% C.I.`   = sprintf("(%.3f, %.3f)", ci_lo, ci_hi),
+            change_vs_full = round(change_vs_full, 3))
+write_excel_csv(loso_out, "output/leave_one_state_out.csv")
+
+# Figure: primary comparison, one point per dropped state
+pl <- loso_states %>% filter(comparison == ">400% vs. 300\u2013400%") %>%
+  mutate(dropped = forcats::fct_reorder(dropped, coef))
+full_est <- loso$coef[loso$dropped == "None (full sample)" & loso$comparison == ">400% vs. 300\u2013400%"]
+p_loso <- ggplot(pl, aes(coef, dropped)) +
+  geom_vline(xintercept = full_est, color = "#FFB81C", linewidth = 1.2) +
+  geom_vline(xintercept = 0, color = "grey50") +
+  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0, color = "#003594", linewidth = 0.6) +
+  geom_point(color = "#003594", size = 2.4) +
+  labs(x = "Primary estimate with this state dropped (log points per +100 FPL points; line = full sample)",
+       y = "State dropped") +
+  theme_minimal(base_size = 12)
+ggsave("output/figure_leave_one_state_out.png", p_loso, width = 7, height = 7.5, dpi = 200)
