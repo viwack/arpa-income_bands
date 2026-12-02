@@ -1127,6 +1127,75 @@ p_td <- ggplot(pts, aes(year, y, color = label, group = label)) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(), plot.caption = element_text(size = 10, color = "grey40", hjust = 0))
 ggsave("output/figure_triple_diff_real.png", p_td, width = 7.2, height = 4.6, dpi = 220)   # compact so text stays readable on a slide
 
+# ---- Within-state placebos and the income-reporting check (>400% + Other/Unknown) ----------------------------
+# Same design as the primary estimate (county exposure, 2025 benchmark, county x band, county x year and
+# state x band x year effects), run on other pairs of bands:
+#   A. Placebo comparisons: bands that are not at the cliff, so no exposure gradient is expected.
+#   B. Income-reporting check: if enrollees above 400% FPL stop reporting income, they move into Other/Unknown.
+#      Then (i) Unknown alone should GROW with exposure (positive coefficient), and (ii) >400% + Unknown should
+#      show a much smaller decline than >400% alone. Suppressed Unknown cells are set to the midpoint (5.5).
+wpan <- cty %>%
+  filter(year %in% c(ref_year, event_year)) %>%
+  inner_join(unk %>% select(fips, year, unk_mid), by = c("fips", "year")) %>%
+  inner_join(cexp %>% select(fips, ra, expo_c), by = "fips") %>%
+  transmute(fips, state, year, ra, expo_c,
+            post     = as.integer(year >= event_year),
+            gt400    = b_gt400,
+            b300_400 = b_300_400, b250_300 = b_250_300, b200_250 = b_200_250,
+            unk      = unk_mid,
+            cmb      = b_gt400 + unk_mid) %>%                      # >400% plus Other/Unknown
+  mutate(gt400s = if_else(is.na(cmb), NA_real_, gt400))              # >400% on the same counties as cmb
+
+within_pair <- function(hi_col, ref_col) {
+  d <- wpan %>%
+    select(fips, state, year, ra, expo_c, post, hi = all_of(hi_col), ref = all_of(ref_col)) %>%
+    pivot_longer(c(ref, hi), names_to = "g", values_to = "n") %>%
+    mutate(above = as.integer(g == "hi"),
+           ln_n  = if_else(n > 0, log(n), NA_real_),
+           cb = paste(fips, g), cy = paste(fips, year), sby = paste(state, g, year)) %>%
+    filter(!is.na(ln_n))
+  keep <- d %>% count(fips) %>% filter(n == 4) %>% pull(fips)          # counties with all four cells
+  d <- d %>% filter(fips %in% keep)
+  m <- feols(ln_n ~ I(expo_c * above * post) | cb + cy + sby, data = d, cluster = ~state)
+  u <- d %>% distinct(fips, state, expo_c)
+  sd_w <- sd(u$expo_c - ave(u$expo_c, u$state))                        # within-state SD of exposure
+  dl <- d %>% select(fips, state, ra, expo_c, year, g, ln_n) %>%
+    pivot_wider(names_from = c(g, year), values_from = ln_n) %>% drop_na()
+  dln <- (dl[[paste0("hi_",  event_year)]] - dl[[paste0("hi_",  ref_year)]]) -
+    (dl[[paste0("ref_", event_year)]] - dl[[paste0("ref_", ref_year)]])
+  ri <- ri_within(tibble(state = dl$state, ra = dl$ra, expo_c = dl$expo_c, dln = dln))
+  fx_row(m) %>% mutate(counties = n_distinct(d$fips), eff_sd = coef * sd_w,
+                       eff_lo = ci_lo * sd_w, eff_hi = ci_hi * sd_w, p_ri = ri$p_ri)
+}
+
+w_specs <- tribble(
+  ~panel,                                         ~label,                                    ~hi,        ~ref,
+  "A. Placebo comparisons (null expected)",       "300\u2013400% vs. 250\u2013300%",          "b300_400", "b250_300",
+  "A. Placebo comparisons (null expected)",       "250\u2013300% vs. 200\u2013250%",          "b250_300", "b200_250",
+  "B. Income-reporting check",                    ">400% vs. 300\u2013400% (same counties)",  "gt400s",   "b300_400",
+  "B. Income-reporting check",                    ">400% + Unknown vs. 300\u2013400%",        "cmb",      "b300_400",
+  "B. Income-reporting check",                    "Unknown alone vs. 300\u2013400%",          "unk",      "b300_400",
+  "B. Income-reporting check",                    ">400% + Unknown vs. 250\u2013300%",        "cmb",      "b250_300")
+within_ext <- pmap_dfr(w_specs, function(panel, label, hi, ref)
+  within_pair(hi, ref) %>% mutate(panel = panel, label = label))
+
+w_fmt <- within_ext %>%
+  transmute(panel, Comparison = label,
+            `Coef. (SE)` = str_replace(sprintf("%+.3f%s (%.3f)", coef, ifelse(p_t < 0.05, "*", ""), se), "^-", "\u2212"),
+            `95% C.I.`   = sprintf("(%.3f, %.3f)", ci_lo, ci_hi),
+            Counties     = format(counties, big.mark = ","),
+            `Effect per 1 SD [95% C.I.]` = str_replace(sprintf("%+.3f [%.3f, %.3f]", eff_sd, eff_lo, eff_hi), "^-", "\u2212"),
+            `p (RI, within state)` = ifelse(p_ri == 0, "<0.0001", sprintf("%.4f", p_ri)))
+print(as.data.frame(w_fmt))
+write_excel_csv(w_fmt, "output/within_state_placebos_and_reporting.csv")
+gtsave(w_fmt %>% gt(groupname_col = "panel") %>%
+         tab_header(title = "Appendix Table. Within-state placebo comparisons and income-reporting check (2025 benchmark exposure; per +100 FPL points)") %>%
+         tab_source_note(paste0(
+           "County exposure with state-by-band-by-year effects; standard errors clustered by state; permutation p-values shuffle rating-area exposures within states. ",
+           "In panel A no gradient is expected. In panel B, a positive coefficient for Unknown alone, or a >400% + Unknown estimate much closer to zero than >400% alone, ",
+           "would indicate relabeling into Other/Unknown. Suppressed Unknown cells are set to 5.5; counties with a zero count drop out of the log specifications. * p < 0.05.")),
+       "output/tab_within_state_placebos_reporting.rtf")
+
 # ------------------------------------------------------------------------------
 # 5. PPML and pooled 2022-2026 versions (robustness; not Table 2)
 # ------------------------------------------------------------------------------
