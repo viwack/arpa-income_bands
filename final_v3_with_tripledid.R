@@ -1635,16 +1635,26 @@ loso_out <- loso %>%
             change_vs_full = round(change_vs_full, 3))
 write_excel_csv(loso_out, "output/leave_one_state_out.csv")
 
-# Figure: primary comparison, one point per dropped state
-pl <- loso_states %>% filter(comparison == ">400% vs. 300\u2013400%") %>%
-  mutate(dropped = forcats::fct_reorder(dropped, coef))
-full_est <- loso$coef[loso$dropped == "None (full sample)" & loso$comparison == ">400% vs. 300\u2013400%"]
-p_loso <- ggplot(pl, aes(coef, dropped)) +
-  geom_vline(xintercept = full_est, color = "#FFB81C", linewidth = 1.2) +
-  geom_vline(xintercept = 0, color = "grey50") +
-  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0, color = "#003594", linewidth = 0.6) +
-  geom_point(color = "#003594", size = 2.4) +
-  labs(x = "Primary estimate with this state dropped (log points per +100 FPL points; line = full sample)",
-       y = "State dropped") +
-  theme_minimal(base_size = 12)
-ggsave("output/figure_leave_one_state_out.png", p_loso, width = 7, height = 7.5, dpi = 200)
+# Figure: primary comparison, landscape so it fits a slide; one point per dropped state, plus the top-3 drop
+main_lab <- ">400% vs. 300\u2013400%"
+pl <- loso %>%
+  filter(comparison == main_lab, nchar(dropped) == 2 | str_starts(dropped, "Top 3")) %>%
+  mutate(lab = if_else(str_starts(dropped, "Top 3"), "Top 3", dropped),
+         grp = if_else(lab == "Top 3", "Top 3 by rating areas, dropped together", "One state dropped"))
+lv <- c(as.character(pl$lab[pl$lab != "Top 3"][order(pl$coef[pl$lab != "Top 3"])]), "Top 3")
+pl$lab <- factor(pl$lab, levels = lv)
+full_est <- loso$coef[loso$dropped == "None (full sample)" & loso$comparison == main_lab]
+p_loso <- ggplot(pl, aes(lab, coef, color = grp)) +
+  geom_hline(yintercept = 0, color = "grey50") +
+  geom_hline(yintercept = full_est, color = "grey30", linetype = "dashed") +
+  geom_errorbar(aes(ymin = ci_lo, ymax = ci_hi), width = 0, linewidth = 0.7) +
+  geom_point(aes(shape = grp), size = 2.8) +
+  scale_color_manual(values = c("One state dropped" = "#003594", "Top 3 by rating areas, dropped together" = "#FFB81C"), name = NULL) +
+  scale_shape_manual(values = c("One state dropped" = 16, "Top 3 by rating areas, dropped together" = 18), name = NULL) +
+  labs(x = "State dropped (sorted by estimate)",
+       y = "Primary estimate\n(log points per +100 FPL points)",
+       caption = sprintf("Dashed line = full-sample estimate (%.3f). Bars are 95%% confidence intervals.", full_est)) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(), axis.text.x = element_text(size = 10),
+        plot.caption = element_text(size = 10, color = "grey40", hjust = 0))
+ggsave("output/figure_leave_one_state_out.png", p_loso, width = 9.5, height = 4.8, dpi = 220)
